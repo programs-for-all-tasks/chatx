@@ -104,19 +104,35 @@
     setStatus("войдите, чтобы писать");
   }
 
-  async function pickBase() {
-    if (S.base) return S.base;
+  async function probe(b) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const r = await fetch(apiPath(b, "/api") + "?ping=" + Date.now(), { signal: ctrl.signal, cache: "no-store" });
+      return r.ok;
+    } catch (e) {
+      return false;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  async function pickBase(retry) {
+    if (S.base && !retry) return S.base;
+    S.base = "";
+    // сначала WebSocket-тест всех адресов параллельно — самый быстрый живой, иначе по порядку
+    const results = await Promise.all(API_BASES.map(probe));
+    const alive = API_BASES.filter((b, i) => results[i]);
+    if (alive[0]) {
+      S.base = alive[0];
+      return S.base;
+    }
+    // второй шанс: канал мог моргнуть
     for (const b of API_BASES) {
-      try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 7000);
-        const r = await fetch(apiPath(b, "/api"), { signal: ctrl.signal });
-        clearTimeout(t);
-        if (r.ok) {
-          S.base = b;
-          return b;
-        }
-      } catch (e) {}
+      if (await probe(b)) {
+        S.base = b;
+        return b;
+      }
     }
     throw new Error("api-unreachable");
   }
