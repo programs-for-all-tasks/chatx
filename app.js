@@ -51,13 +51,6 @@
     me: $("#meName"),
     meAvatar: $("#meAvatar"),
     quit: $("#logout"),
-    aiPanel: $("#aiPanel"),
-    aiOpen: $("#aiOpen"),
-    aiClose: $("#aiClose"),
-    aiAsk: $("#aiAsk"),
-    aiForm: $("#aiForm"),
-    aiBody: $("#aiBody"),
-    aiHint: $("#aiHint"),
   };
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -311,60 +304,7 @@
     els.input.style.height = Math.min(els.input.scrollHeight, 140) + "px";
   });
 
-  /* ---------- AI panel ---------- */
-  const openAI = (on) => {
-    els.aiPanel.hidden = !on;
-    els.aiOpen.setAttribute("aria-expanded", String(on));
-    if (on) setTimeout(() => els.aiAsk.focus(), 50);
-  };
-  els.aiOpen.addEventListener("click", () => openAI(els.aiPanel.hidden));
-  els.aiClose.addEventListener("click", () => openAI(false));
-
-  function aiBlock(text, role) {
-    const div = document.createElement("div");
-    div.className = "ai-msg " + role;
-    div.innerHTML = role === "ai"
-      ? '<div class="ai-who">GigaChat</div><div class="ai-text">' + esc(text) + "</div>"
-      : '<div class="ai-text">' + esc(text) + "</div>";
-    els.aiBody.appendChild(div);
-    els.aiBody.scrollTop = els.aiBody.scrollHeight;
-    return div;
-  }
-
-  async function askAI(q) {
-    if (!q) return;
-    aiBlock(q, "user");
-    els.aiAsk.value = "";
-    els.aiHint.textContent = "GigaChat думает…";
-    const thinking = aiBlock("…", "ai");
-    try {
-      const headers = S.token ? { Authorization: "Bearer " + S.token } : {};
-      const body = S.token ? { question: q } : { question: q, guest: S.guest };
-      const data = await callApi("/api/ai", { method: "POST", headers, body });
-      thinking.querySelector(".ai-text").textContent = data.answer || "Не получил ответ.";
-      els.aiHint.textContent = "";
-    } catch (e) {
-      thinking.querySelector(".ai-text").textContent =
-        e.status === 503 ? "GigaChat не подключён: администратору нужен ключ GigaChat API." :
-        e.status === 401 ? "Войдите, чтобы пользоваться ИИ." :
-        "Не получилось получить ответ. Попробуйте ещё раз.";
-      els.aiHint.textContent = "";
-    }
-    els.aiBody.scrollTop = els.aiBody.scrollHeight;
-  }
-
-  els.aiForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    askAI(els.aiAsk.value.trim());
-  });
-
-  document.querySelectorAll(".chip").forEach((c) => {
-    c.addEventListener("click", () => askAI(c.dataset.q));
-  });
-
   /* ---------- boot ---------- */
-  els.aiPanel.hidden = true;
-  els.aiOpen.setAttribute("aria-expanded", "false");
   (async () => {
     const savedGuest = localStorage.getItem("chatx_guest");
     if (S.token && S.user) {
