@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHATX — общий чат</title>
+<meta name="description" content="CHATX — один общий чат для всех. Регистрация по почте, без приглашений.">
+<meta property="og:title" content="CHATX — общий чат">
+<meta property="og:description" content="Один большой чат для всех: регистрация по почте и общение в реальном времени.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="bar">
+    <div class="brand"><span class="logo">X</span> CHATX</div>
+    <div class="bar-right">
+      <span class="status" id="status">подключение…</span>
+      <div class="me" id="me" hidden>
+        <span id="meName"></span>
+        <button class="icon-btn" id="logout" title="Выйти" aria-label="Выйти">⎋</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="feed" id="feed" aria-live="polite"></main>
+
+  <div class="composer" id="composer" hidden>
+    <textarea id="text" rows="1" maxlength="500" placeholder="Сообщение или /gigachat вопрос"></textarea>
+    <button class="send" id="send" aria-label="Отправить">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-6-7-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="auth" id="auth">
+    <div class="auth-card">
+      <h1>CHATX</h1>
+      <p class="auth-lead">Один общий чат. Регистрация по почте — без подтверждений и приглашений.</p>
+
+      <div class="tabs">
+        <button class="tab is-on" data-mode="login">Вход</button>
+        <button class="tab" data-mode="register">Регистрация</button>
+      </div>
+
+      <form id="authForm" autocomplete="on">
+        <label>Почта
+          <input type="email" id="email" required placeholder="you@mail.ru" autocomplete="email">
+        </label>
+        <label>Пароль
+          <input type="password" id="password" required minlength="6" placeholder="минимум 6 символов" autocomplete="current-password">
+        </label>
+        <button class="primary" type="submit" id="authSubmit">Войти</button>
+        <p class="hint" id="authHint" role="status"></p>
+      </form>
+
+      <p class="fine">Почта нужна только для входа. Письма не отправляются, пароль хранится в виде хеша.</p>
+      <p class="fine">В чате работает бот: напишите <b>/gigachat вопрос</b> — ответит GigaChat.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>window.CHATX_API = "https://chatx-6r9.pages.dev";</script>
+<script src="app.js"></script>
+</body>
+</html>
