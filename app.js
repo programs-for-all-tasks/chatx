@@ -184,7 +184,7 @@
     } catch (err) {
       els.hint.className = "hint err";
       els.hint.textContent =
-        err.message === "api-unreachable" ? "Сервер чата недоступен. Проверьте подключение и попробуйте снова." :
+        err.message === "api-unreachable" ? "Сервер не отвечает. Нажмите F5 через пару секунд — сеть могла моргнуть. Если так каждый раз, включите VPN или другую сеть: домен pages.dev частично блокируется провайдером." :
         err.status === 409 ? "Такой ник уже занят — выберите другой или войдите" :
         err.status === 401 ? "Неверный ник или пароль" :
         err.message || "Не получилось подключиться";
@@ -207,7 +207,7 @@
     } catch (err) {
       els.hint.className = "hint err";
       els.hint.textContent = err.message === "api-unreachable"
-        ? "Сервер чата недоступен. Проверьте подключение."
+        ? "Сервер не отвечает. Повторите через пару секунд."
         : "Не получилось войти как гость";
     } finally {
       els.guestBtn.disabled = false;
