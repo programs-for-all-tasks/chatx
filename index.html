@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHATX — общий чат</title>
-<meta name="description" content="CHATX — один общий чат для всех. Регистрация по почте, общение в реальном времени, встроенный ИИ GigaChat.">
+<meta name="description" content="CHATX — один общий чат для всех. Регистрация по нику, режим без регистрации, встроенный ИИ GigaChat.">
 <meta property="og:title" content="CHATX — общий чат">
 <meta property="og:description" content="Один большой чат для всех. Регистрация по почте, вопросы к ИИ через /gigachat.">
 <meta property="og:type" content="website">
@@ -46,7 +46,7 @@
   <section class="auth" id="auth">
     <div class="auth-card">
       <h1><span class="logo big">X</span> CHATX</h1>
-      <p class="lead">Один общий чат. Регистрация по почте — письмо с подтверждением не нужно.</p>
+      <p class="lead">Один общий чат. Регистрация по нику и паролю — почта не нужна.</p>
 
       <div class="tabs" role="tablist">
         <button type="button" class="tab is-on" data-mode="login" role="tab">Вход</button>
@@ -54,13 +54,14 @@
       </div>
 
       <form id="authForm" novalidate>
-        <label>Почта<input type="email" id="email" placeholder="you@mail.ru" autocomplete="email" inputmode="email" required></label>
+        <label>Ник<input type="text" id="nick" placeholder="например, yours123" autocomplete="username" maxlength="20" required></label>
         <label>Пароль<input type="password" id="password" placeholder="минимум 6 символов" autocomplete="current-password" minlength="6" required></label>
         <button class="primary" type="submit" id="authSubmit">Войти</button>
         <p class="hint" id="authHint" role="status"></p>
       </form>
 
-      <p class="fine">Пароль хранится в виде хеша, письма на почту не отправляются.</p>
+      <button type="button" class="guest" id="guestBtn">Войти без регистрации (инкогнито)</button>
+      <p class="fine">Гость может отправлять 1 сообщение в 10 секунд. С аккаунтом лимита нет. Пароль хранится в виде хеша.</p>
     </div>
   </section>
 
