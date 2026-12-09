@@ -23,6 +23,7 @@
     return data;
   }
 
+  // панель ИИ всегда закрыта при загрузке — она помощник, а не основной экран
   const S = {
     token: localStorage.getItem("chatx_token") || "",
     user: JSON.parse(localStorage.getItem("chatx_user") || "null"),
@@ -362,6 +363,8 @@
   });
 
   /* ---------- boot ---------- */
+  els.aiPanel.hidden = true;
+  els.aiOpen.setAttribute("aria-expanded", "false");
   (async () => {
     const savedGuest = localStorage.getItem("chatx_guest");
     if (S.token && S.user) {
