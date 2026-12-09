@@ -2,67 +2,96 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHATX — общий чат</title>
-<meta name="description" content="CHATX — один общий чат для всех. Регистрация по почте, без приглашений.">
+<meta name="description" content="CHATX — один общий чат для всех. Регистрация по почте, общение в реальном времени, встроенный ИИ GigaChat.">
 <meta property="og:title" content="CHATX — общий чат">
-<meta property="og:description" content="Один большой чат для всех: регистрация по почте и общение в реальном времени.">
+<meta property="og:description" content="Один большой чат для всех. Регистрация по почте, вопросы к ИИ через /gigachat.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>window.CHATX_API = "https://chatx-6r9.pages.dev";</script>
 </head>
 <body>
+
 <div class="app" id="app">
 
   <header class="bar">
-    <div class="brand"><span class="logo">X</span> CHATX</div>
+    <div class="brand"><span class="logo">X</span><b>CHATX</b></div>
     <div class="bar-right">
       <span class="status" id="status">подключение…</span>
-      <div class="me" id="me" hidden>
-        <span id="meName"></span>
-        <button class="icon-btn" id="logout" title="Выйти" aria-label="Выйти">⎋</button>
+      <button class="btn-ai" id="aiOpen" aria-expanded="false" aria-controls="aiPanel">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.8"/></svg>
+        ИИ
+      </button>
+      <div class="me" id="meWrap" hidden>
+        <span class="me-avatar" id="meAvatar"></span>
+        <span class="me-name" id="meName"></span>
+        <button class="icon-btn" id="logout" title="Выйти" aria-label="Выйти">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="feed" id="feed" aria-live="polite"></main>
 
-  <div class="composer" id="composer" hidden>
-    <textarea id="text" rows="1" maxlength="500" placeholder="Сообщение или /gigachat вопрос"></textarea>
-    <button class="send" id="send" aria-label="Отправить">
+  <form class="composer" id="composer" hidden>
+    <textarea id="text" rows="1" maxlength="500" placeholder="Сообщение или /gigachat вопрос" aria-label="Сообщение"></textarea>
+    <button class="send" id="send" type="submit" aria-label="Отправить">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-6-7-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </button>
-  </div>
+  </form>
 
-  <div class="auth" id="auth">
+  <section class="auth" id="auth">
     <div class="auth-card">
-      <h1>CHATX</h1>
-      <p class="auth-lead">Один общий чат. Регистрация по почте — без подтверждений и приглашений.</p>
+      <h1><span class="logo big">X</span> CHATX</h1>
+      <p class="lead">Один общий чат. Регистрация по почте — письмо с подтверждением не нужно.</p>
 
-      <div class="tabs">
-        <button class="tab is-on" data-mode="login">Вход</button>
-        <button class="tab" data-mode="register">Регистрация</button>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-on" data-mode="login" role="tab">Вход</button>
+        <button type="button" class="tab" data-mode="register" role="tab">Регистрация</button>
       </div>
 
-      <form id="authForm" autocomplete="on">
-        <label>Почта
-          <input type="email" id="email" required placeholder="you@mail.ru" autocomplete="email">
-        </label>
-        <label>Пароль
-          <input type="password" id="password" required minlength="6" placeholder="минимум 6 символов" autocomplete="current-password">
-        </label>
+      <form id="authForm" novalidate>
+        <label>Почта<input type="email" id="email" placeholder="you@mail.ru" autocomplete="email" inputmode="email" required></label>
+        <label>Пароль<input type="password" id="password" placeholder="минимум 6 символов" autocomplete="current-password" minlength="6" required></label>
         <button class="primary" type="submit" id="authSubmit">Войти</button>
         <p class="hint" id="authHint" role="status"></p>
       </form>
 
-      <p class="fine">Почта нужна только для входа. Письма не отправляются, пароль хранится в виде хеша.</p>
-      <p class="fine">В чате работает бот: напишите <b>/gigachat вопрос</b> — ответит GigaChat.</p>
+      <p class="fine">Пароль хранится в виде хеша, письма на почту не отправляются.</p>
     </div>
-  </div>
+  </section>
 
 </div>
 
-<script>window.CHATX_API = "https://chatx-6r9.pages.dev";</script>
+<aside class="ai-panel" id="aiPanel" hidden aria-label="ИИ GigaChat">
+  <div class="ai-head">
+    <span class="ai-title"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> GigaChat</span>
+    <button class="icon-btn" id="aiClose" aria-label="Закрыть ИИ">
+      <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="ai-body" id="aiBody">
+    <div class="ai-intro">
+      <p>Задайте вопрос — ответит GigaChat. В общий чат ответ попадёт, если написать <code>/gigachat вопрос</code>.</p>
+      <div class="ai-suggests">
+        <button type="button" class="chip" data-q="Как ускорить слабый ПК?">Как ускорить слабый ПК?</button>
+        <button type="button" class="chip" data-q="Чем открыть архив rar?">Чем открыть архив rar?</button>
+        <button type="button" class="chip" data-q="Что лучше: Chrome или Firefox?">Chrome или Firefox?</button>
+      </div>
+    </div>
+  </div>
+  <form class="ai-form" id="aiForm">
+    <input id="aiAsk" placeholder="Спросите ИИ…" autocomplete="off" aria-label="Вопрос к ИИ">
+    <button type="submit" class="ai-send" aria-label="Отправить вопрос">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12 20 4l-6 16-3-6-7-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+  <p class="ai-hint" id="aiHint" role="status"></p>
+</aside>
+
 <script src="app.js"></script>
 </body>
 </html>
