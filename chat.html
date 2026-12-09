@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHATX — общий чат</title>
+<meta name="description" content="CHATX — один общий чат для всех. Регистрация по нику, режим без регистрации, встроенный ИИ GigaChat.">
+<meta property="og:title" content="CHATX — общий чат">
+<meta property="og:description" content="Один большой чат для всех. Регистрация по почте, вопросы к ИИ через /gigachat.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>.ai-panel[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="style.css">
+<script>window.CHATX_API = "https://chatx-6r9.pages.dev";</script>
+
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="bar">
+    <div class="brand"><span class="logo">X</span><b>CHATX</b></div>
+    <div class="bar-right">
+      <span class="status" id="status">подключение…</span>
+      <div class="me" id="meWrap" hidden>
+        <span class="me-avatar" id="meAvatar"></span>
+        <span class="me-name" id="meName"></span>
+        <button class="icon-btn" id="logout" title="Выйти" aria-label="Выйти">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="feed" id="feed" aria-live="polite"></main>
+
+  <form class="composer" id="composer" hidden>
+    <textarea id="text" rows="1" maxlength="500" placeholder="Сообщение или /gigachat вопрос" aria-label="Сообщение"></textarea>
+    <button class="send" id="send" type="submit" aria-label="Отправить">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-6-7-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+
+  <section class="auth" id="auth">
+    <div class="auth-card">
+      <h1><span class="logo big">X</span> CHATX</h1>
+      <p class="lead">Один общий чат. Регистрация по нику и паролю — почта не нужна.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-on" data-mode="login" role="tab">Вход</button>
+        <button type="button" class="tab" data-mode="register" role="tab">Регистрация</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <label>Ник<input type="text" id="nick" placeholder="например, yours123" autocomplete="username" maxlength="20" required></label>
+        <label>Пароль<input type="password" id="password" placeholder="минимум 6 символов" autocomplete="current-password" minlength="6" required></label>
+        <button class="primary" type="submit" id="authSubmit">Войти</button>
+        <p class="hint" id="authHint" role="status"></p>
+      </form>
+
+      <button type="button" class="guest" id="guestBtn">Войти без регистрации (инкогнито)</button>
+      <p class="fine">Гость может отправлять 1 сообщение в 10 секунд. С аккаунтом лимита нет. Пароль хранится в виде хеша.</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
